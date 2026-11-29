@@ -1,6 +1,6 @@
 import type { SearchEngineToOpenType } from "@/features/logic-runner/parsers/openers/types";
 
-// search type icon glyph on soft green circle - yellow kept dark (gold) to stay readable
+// base of search type icon gradient (white glyph on top) - yellow kept dark (gold) to stay readable
 export const COLOR_BY_SEARCH_TYPE: Record<SearchEngineToOpenType, string> = {
   "search-text": "#b88a00",
   "search-image": "#e02985",

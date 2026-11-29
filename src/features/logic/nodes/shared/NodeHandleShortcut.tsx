@@ -32,6 +32,7 @@ export const NodeHandleShortcut = ({
   onRemove,
 }: Props) => {
   const { setInsideRef, isOpen, setIsOpen } = useOpenWithOutsideClick(false);
+  const color = COLOR_BY_SEARCH_TYPE[shortcut.type];
 
   return (
     <>
@@ -59,13 +60,15 @@ export const NodeHandleShortcut = ({
         <span
           className={cn(
             "flex items-center justify-center",
-            "size-5 ml-0.5 -mr-3.5",
+            "size-4 pl-0.5 -mr-2.5",
             "flex-shrink-0",
-            "rounded-l-full bg-white",
+            "rounded-l-3xl rounded-r-md text-white",
           )}
-          style={{ color: COLOR_BY_SEARCH_TYPE[shortcut.type] }}
+          style={{
+            backgroundImage: `linear-gradient(to bottom, ${color} 0%, color-mix(in srgb, ${color}, black 40%) 100%)`,
+          }}
         >
-          <IconSearchType type={shortcut.type} className="size-3" />
+          <IconSearchType type={shortcut.type} className="size-2.5" />
         </span>
       </NodeHandle>
       <PanelFlow insideRef={setInsideRef} isOpen={isOpen}>
