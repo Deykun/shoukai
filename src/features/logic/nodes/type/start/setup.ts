@@ -3,6 +3,7 @@ import z from "zod";
 import { nodeSharedDataSchema, shortcutSchema } from "../schema";
 
 export const nodeSchema = nodeSharedDataSchema.extend({
+  coreShortcuts: z.array(shortcutSchema),
   shortcuts: z.array(shortcutSchema),
 });
 
@@ -12,16 +13,7 @@ export type TypeNode = Node<TypeNodeData, "start">;
 
 export const defaultData: TypeNode["data"] = {
   label: "Start",
-  shortcuts: [
-    {
-      id: "d",
-      name: "DuckDuckGo",
-      triggers: ["d"],
-      phrase: "{{phrase}}",
-      detectionStrategy: { place: "both", shouldRequireSpace: true },
-      type: "search-text",
-      searchEngine: "duckduckgo",
-    },
+  coreShortcuts: [
     {
       id: "g",
       name: "Google",
@@ -40,6 +32,17 @@ export const defaultData: TypeNode["data"] = {
       type: "search-image",
       searchEngine: "google",
     },
+    {
+      id: "gm",
+      name: "Map",
+      triggers: ["gm", "map"],
+      phrase: "{{phrase}}",
+      detectionStrategy: { place: "both", shouldRequireSpace: true },
+      type: "search-location",
+      searchEngine: "google",
+    },
+  ],
+  shortcuts: [
     {
       id: "meme",
       name: "Memes",
@@ -84,15 +87,6 @@ export const defaultData: TypeNode["data"] = {
       detectionStrategy: { place: "both", shouldRequireSpace: true },
       type: "ask-chatbot",
       searchEngine: "chatgpt",
-    },
-    {
-      id: "gm",
-      name: "Map",
-      triggers: ["gm", "map"],
-      phrase: "{{phrase}}",
-      detectionStrategy: { place: "both", shouldRequireSpace: true },
-      type: "search-location",
-      searchEngine: "google",
     },
   ],
   targetHandles: [],

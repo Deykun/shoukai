@@ -17,7 +17,10 @@ type Params = {
 export const executeNode = ({ nodeId, data }: Params) => {
   const searchPhrase = useRunnerContextStore.getState().global.phrase;
 
-  const shortcuts: ShoukaiShortcut[] = data.shortcuts;
+  const shortcuts: ShoukaiShortcut[] = [
+    ...data.coreShortcuts,
+    ...data.shortcuts,
+  ];
 
   let hasShortcutActive = false;
   let urlToOpen = "";

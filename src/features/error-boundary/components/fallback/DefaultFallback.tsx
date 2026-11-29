@@ -3,8 +3,8 @@ import { useEffect } from "react";
 
 export const DefaultFallback = () => {
   useEffect(() => {
-    const hasFallback = sessionStorage.getItem("fallback") === "fallback";
-    if (!hasFallback) {
+    const wasReset = sessionStorage.getItem("fallback") === "fallback";
+    if (wasReset) {
       return;
     }
 

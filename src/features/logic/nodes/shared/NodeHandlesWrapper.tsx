@@ -12,6 +12,7 @@ type Props = {
   about?: string;
   isCollapsible?: boolean;
   initIsCollapsed?: boolean;
+  afterChildren?: React.ReactNode;
 };
 
 const NodeHandlesWrapper = ({
@@ -20,6 +21,7 @@ const NodeHandlesWrapper = ({
   about,
   isCollapsible = false,
   initIsCollapsed = false,
+  afterChildren,
   children,
 }: PropsWithChildren<Props>) => {
   const { setInsideRef, isOpen, setIsOpen } = useOpenWithOutsideClick(false);
@@ -64,16 +66,19 @@ const NodeHandlesWrapper = ({
         </h3>
       )}
       {!isCollapsed && (
-        <div
-          className={cn(
-            "flex flex-col justify-center gap-0.5",
-            "ml-auto",
-            "divide-y divide-border divide-[#d1dc80]",
-            "text-right",
-          )}
-        >
-          {children}
-        </div>
+        <>
+          <div
+            className={cn(
+              "flex flex-col justify-center gap-0.5",
+              "ml-auto",
+              "divide-y divide-border divide-[#d1dc80]",
+              "text-right",
+            )}
+          >
+            {children}
+          </div>
+          {afterChildren}
+        </>
       )}
     </div>
   );
