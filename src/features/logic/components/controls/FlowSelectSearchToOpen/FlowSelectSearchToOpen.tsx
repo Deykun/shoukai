@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import IconLogo from "@/components/Icons/IconLogo";
 import IconSearchType from "@/components/Icons/IconSearchType";
 import ButtonIcon from "@/components/UI/ButtonIcon";
+import ButtonText from "@/components/UI/ButtonText";
 import { cn } from "@/utils/tailwind";
 import {
   getDefaultSearchEngineToOpen,
@@ -20,6 +21,11 @@ type Props = {
 };
 
 const rowClassName = cn("flex flex-wrap gap-2", "items-center");
+const rowLabelClassName = cn(
+  "px-2 mb-1",
+  "text-xs text-primary-contrast",
+  "sm:hidden",
+);
 
 export const FlowSelectSearchToOpen = ({ value, onChange }: Props) => {
   const { t } = useTranslation();
@@ -42,40 +48,64 @@ export const FlowSelectSearchToOpen = ({ value, onChange }: Props) => {
   };
 
   return (
-    <div className="flex gap-2 justify-between flex-wrap">
+    <div
+      className={cn(
+        "flex gap-2 justify-between flex-wrap",
+        "flex items-center w-full",
+        "p-2 w-full",
+        "bg-white",
+        "rounded-[24px] shadow-md",
+        "border-[#f5f9ef] border",
+        "mx-auto font-[500] text-[18px]",
+        "hover:border-[#f5f9ef] hover:shadow-lg",
+        "duration-500",
+      )}
+    >
       <div>
-        <p className="text-xs text-primary-contrast mb-1">Type</p>
+        <p className={rowLabelClassName}>Type</p>
         <div className={rowClassName}>
-          {SEARCH_ENGINE_TO_OPEN_TYPES.map((type) => (
-            <ButtonIcon
-              key={type}
-              size="large"
-              label={t(`searchToOpen.${type}`)}
-              labelPosition="top"
-              isActive={type === value.type}
-              onClick={() => handleTypeSelect(type)}
-            >
-              <IconSearchType type={type} />
-            </ButtonIcon>
-          ))}
+          {SEARCH_ENGINE_TO_OPEN_TYPES.map((type) =>
+            type === value.type ? (
+              <ButtonText key={type} className="h-8" isActive>
+                <IconSearchType type={type} />
+                <span>{t(`searchToOpen.${type}`)}</span>
+              </ButtonText>
+            ) : (
+              <ButtonIcon
+                key={type}
+                size="normal"
+                label={t(`searchToOpen.${type}`)}
+                labelPosition="top"
+                onClick={() => handleTypeSelect(type)}
+              >
+                <IconSearchType type={type} />
+              </ButtonIcon>
+            ),
+          )}
         </div>
       </div>
       <div>
-        <p className="text-xs text-primary-contrast mb-1">Search engine</p>
+        <p className={rowLabelClassName}>Search engine</p>
         <div className={rowClassName}>
-          {searchEngines.map((searchEngine) => (
-            <ButtonIcon
-              key={searchEngine}
-              size="large"
-              label={t(`search.${searchEngine}`)}
-              labelPosition="top"
-              isActive={searchEngine === value.searchEngine}
-              onClick={() => handleSearchEngineSelect(searchEngine)}
-            >
-              {/* falls back to results icon for defaultSearch, same as SearchEnginePicker */}
-              <IconLogo id={searchEngine} />
-            </ButtonIcon>
-          ))}
+          {/* IconLogo falls back to results icon for defaultSearch, same as SearchEnginePicker */}
+          {searchEngines.map((searchEngine) =>
+            searchEngine === value.searchEngine ? (
+              <ButtonText key={searchEngine} className="h-8" isActive>
+                <IconLogo id={searchEngine} />
+                <span>{t(`search.${searchEngine}`)}</span>
+              </ButtonText>
+            ) : (
+              <ButtonIcon
+                key={searchEngine}
+                size="normal"
+                label={t(`search.${searchEngine}`)}
+                labelPosition="top"
+                onClick={() => handleSearchEngineSelect(searchEngine)}
+              >
+                <IconLogo id={searchEngine} />
+              </ButtonIcon>
+            ),
+          )}
         </div>
       </div>
     </div>

@@ -6,9 +6,7 @@ import NodeStartContent from "./NodeStartContent";
 import { NodeHandle } from "../../shared/NodeHandle";
 import { TypeNode } from "./setup";
 import NodeHandlesWrapper from "../../shared/NodeHandlesWrapper";
-import { NodeHandleShortcut } from "../../shared/NodeHandleShortcut";
-import ButtonText from "@/components/UI/ButtonText";
-import IconPlus from "@/components/Icons/IconPlus";
+import { NodeShortcutsHandles } from "./core/NodeShortcutsHandles";
 import { updateNode } from "@/features/logic/stores/actions/nodeDataUpdates";
 import { generateId } from "@/utils/ids";
 import { ShoukaiShortcut } from "../schema";
@@ -23,6 +21,16 @@ declare global {
     executeNode: (phrase: string) => void;
   }
 }
+
+const getNewShortcut = (): ShoukaiShortcut => ({
+  type: "search-text",
+  searchEngine: "defaultSearch",
+  id: generateId(),
+  name: "New shortcut",
+  phrase: "{{phrase}}",
+  triggers: ["new"],
+  detectionStrategy: { place: "both", shouldRequireSpace: true },
+});
 
 export function NodeStart({ id, type, selected, data }: Props) {
   useEffect(() => {
@@ -46,57 +54,60 @@ export function NodeStart({ id, type, selected, data }: Props) {
         label={data.label}
       />
       <NodeStartContent id={id} data={data} />
-      <NodeHandlesWrapper
+      <NodeShortcutsHandles
+        nodeId={id}
+        label="Core shortcuts"
+        isCollapsible
+        initIsCollapsed={true}
+        shortcuts={data.coreShortcuts}
+        onChange={(shortcutId, patch) =>
+          updateNode(id, {
+            coreShortcuts: data.coreShortcuts.map((item) =>
+              item.id === shortcutId
+                ? ({ ...item, ...patch } as ShoukaiShortcut)
+                : item,
+            ),
+          })
+        }
+        onAdd={() =>
+          updateNode(id, {
+            coreShortcuts: [...data.coreShortcuts, getNewShortcut()],
+          })
+        }
+        onRemove={(shortcutId) =>
+          updateNode(id, {
+            coreShortcuts: data.coreShortcuts.filter(
+              (item) => item.id !== shortcutId,
+            ),
+          })
+        }
+      />
+      <NodeShortcutsHandles
+        nodeId={id}
         label="Shortcuts"
         about="If a phrase starts or ends with a keyword, the shortcut is activated and the default flow is stopped. For example, typing 'g' will open Google with the phrase and skip the entire flow."
-      >
-        {data.shortcuts.map((shortcut) => (
-          <NodeHandleShortcut
-            nodeId={id}
-            key={shortcut.id}
-            shortcut={shortcut}
-            onChange={(patch) =>
-              updateNode(id, {
-                shortcuts: data.shortcuts.map((item) =>
-                  item.id === shortcut.id
-                    ? ({ ...item, ...patch } as ShoukaiShortcut)
-                    : item,
-                ),
-              })
-            }
-            onRemove={() =>
-              updateNode(id, {
-                shortcuts: data.shortcuts.filter(
-                  (item) => item.id !== shortcut.id,
-                ),
-              })
-            }
-          />
-        ))}
-      </NodeHandlesWrapper>
-      <ButtonText
-        wrapperClassName="ml-auto"
-        size="small"
-        onClick={() => {
+        isCollapsible
+        shortcuts={data.shortcuts}
+        onChange={(shortcutId, patch) =>
           updateNode(id, {
-            shortcuts: [
-              ...data.shortcuts,
-              {
-                type: "search-text",
-                searchEngine: "defaultSearch",
-                id: generateId(),
-                name: "New shortcut",
-                phrase: "{{phrase}}",
-                triggers: ["new"],
-                detectionStrategy: { place: "both", shouldRequireSpace: true },
-              } satisfies ShoukaiShortcut,
-            ],
-          });
-        }}
-      >
-        <IconPlus />
-        <span>Add shortcut</span>
-      </ButtonText>
+            shortcuts: data.shortcuts.map((item) =>
+              item.id === shortcutId
+                ? ({ ...item, ...patch } as ShoukaiShortcut)
+                : item,
+            ),
+          })
+        }
+        onAdd={() =>
+          updateNode(id, {
+            shortcuts: [...data.shortcuts, getNewShortcut()],
+          })
+        }
+        onRemove={(shortcutId) =>
+          updateNode(id, {
+            shortcuts: data.shortcuts.filter((item) => item.id !== shortcutId),
+          })
+        }
+      />
       <NodeHandlesWrapper label="Default">
         <NodeHandle
           nodeId={id}

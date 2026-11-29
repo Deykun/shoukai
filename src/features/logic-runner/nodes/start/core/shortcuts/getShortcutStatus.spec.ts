@@ -119,6 +119,39 @@ describe("getShortcutStatus", () => {
       expect(getShortcutStatus("example g", middle).isActive).toBe(false);
       expect(getShortcutStatus("angexample", middle).isActive).toBe(false);
     });
+
+    it("middle, no space required: matches trigger glued inside the phrase", () => {
+      const middle = withStrategy(
+        { place: "middle", shouldRequireSpace: false },
+        ["site:"],
+      );
+
+      expect(
+        getShortcutStatus("something site:example.com", middle),
+      ).toMatchObject({
+        isActive: true,
+        phraseToUse: "something example.com",
+      });
+      expect(
+        getShortcutStatus("something site: example.com", middle),
+      ).toMatchObject({
+        isActive: true,
+        phraseToUse: "something example.com",
+      });
+      expect(
+        getShortcutStatus("something site:example.com more", middle),
+      ).toMatchObject({
+        isActive: true,
+        phraseToUse: "something example.com more",
+      });
+      expect(
+        getShortcutStatus("site:example.com something", middle).isActive,
+      ).toBe(false);
+      expect(getShortcutStatus("something site:", middle).isActive).toBe(false);
+      expect(getShortcutStatus("something example.com", middle).isActive).toBe(
+        false,
+      );
+    });
   });
 
   it("returns getSearchUrl using {{phrase}} from shortcut", () => {
