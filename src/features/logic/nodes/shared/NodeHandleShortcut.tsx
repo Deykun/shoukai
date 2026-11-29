@@ -5,6 +5,7 @@ import { NodeHandle } from "./NodeHandle";
 import PanelFlow from "../../components/panel/PanelFlow";
 import useOpenWithOutsideClick from "@/hooks/useOpenWithOutsideClick";
 import { VARIABLE_REFERENCES } from "../../constants";
+import { COLOR_BY_SEARCH_TYPE } from "../../styles";
 import Field from "@/components/UI/Field";
 import { NO_BREAK_SPACE } from "@/utils/text";
 import { getUnique } from "@/utils/array";
@@ -55,9 +56,17 @@ export const NodeHandleShortcut = ({
         <span className="line-clamp-1 break-all">
           {shortcut.name || NO_BREAK_SPACE}
         </span>
-        <div className="ml-0.5 -mr-0 flex-shrink-0">
-          <IconSearchType type={shortcut.type} className={cn("size-3")} />
-        </div>
+        <span
+          className={cn(
+            "flex items-center justify-center",
+            "size-5 ml-0.5 -mr-3.5",
+            "flex-shrink-0",
+            "rounded-l-full bg-white",
+          )}
+          style={{ color: COLOR_BY_SEARCH_TYPE[shortcut.type] }}
+        >
+          <IconSearchType type={shortcut.type} className="size-3" />
+        </span>
       </NodeHandle>
       <PanelFlow insideRef={setInsideRef} isOpen={isOpen}>
         <Field.Wrapper>
