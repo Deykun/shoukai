@@ -45,16 +45,10 @@ const shortcutBaseSchema = z.object({
   name: z.string(),
   triggers: z.array(z.string()),
   phrase: z.string(),
-  detectionStrategy: z.discriminatedUnion("place", [
-    z.object({
-      place: z.enum(["start", "end", "both"]),
-      shouldRequireSpace: z.boolean(),
-    }),
-    z.object({
-      place: z.literal("middle"),
-      shouldRequireSpace: z.literal(true),
-    }),
-  ]),
+  detectionStrategy: z.object({
+    place: z.enum(["start", "end", "both", "middle"]),
+    shouldRequireSpace: z.boolean(),
+  }),
 });
 
 export const shortcutSchema = z.discriminatedUnion(

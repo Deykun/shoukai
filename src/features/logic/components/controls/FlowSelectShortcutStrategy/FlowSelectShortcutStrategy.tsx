@@ -38,23 +38,8 @@ const rowLabelClassName = cn(
 );
 
 export const FlowSelectShortcutStrategy = ({ value, onChange }: Props) => {
-  const isSpaceLocked = value.place === "middle";
-
-  const handlePlaceSelect = (place: (typeof PLACES)[number]) => {
-    // middle always requires space, otherwise it would match inside words
-    onChange(
-      place === "middle"
-        ? { place, shouldRequireSpace: true }
-        : { place, shouldRequireSpace: value.shouldRequireSpace },
-    );
-  };
-
   const handleShouldRequireSpaceChange = (shouldRequireSpace: boolean) => {
-    if (value.place === "middle") {
-      return;
-    }
-
-    onChange({ place: value.place, shouldRequireSpace });
+    onChange({ ...value, shouldRequireSpace });
   };
 
   return (
@@ -89,7 +74,7 @@ export const FlowSelectShortcutStrategy = ({ value, onChange }: Props) => {
                 className="capitalize"
                 label={place}
                 labelPosition="top"
-                onClick={() => handlePlaceSelect(place)}
+                onClick={() => onChange({ ...value, place })}
               >
                 <Icon />
               </ButtonIcon>
@@ -100,14 +85,10 @@ export const FlowSelectShortcutStrategy = ({ value, onChange }: Props) => {
       <div className={rowClassName}>
         <Checkbox
           isActive={value.shouldRequireSpace}
-          isDisabled={isSpaceLocked}
           onChange={handleShouldRequireSpaceChange}
         />
         <label
-          className={cn("pr-2 text-xs font-[600] text-[#005b46]", {
-            "cursor-pointer": !isSpaceLocked,
-            "cursor-not-allowed opacity-50": isSpaceLocked,
-          })}
+          className="pr-2 text-xs font-[600] text-[#005b46] cursor-pointer"
           onClick={() =>
             handleShouldRequireSpaceChange(!value.shouldRequireSpace)
           }
