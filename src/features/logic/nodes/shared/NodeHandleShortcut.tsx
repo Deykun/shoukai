@@ -76,10 +76,11 @@ export const NodeHandleShortcut = ({
             "flex items-center justify-center",
             "size-4 pl-0.5 -mr-2.5",
             "flex-shrink-0",
-            "rounded-l-3xl rounded-r-md text-white",
+            "rounded-l-3xl rounded-r-md",
           )}
           style={{
-            backgroundImage: `linear-gradient(to bottom, ${color} 0%, color-mix(in srgb, ${color}, black 40%) 100%)`,
+            backgroundColor: `color-mix(in srgb, ${color} 18%, #f5f9ef)`,
+            color: `color-mix(in srgb, ${color}, black 25%)`,
           }}
         >
           <IconSearchType type={shortcut.type} className="size-2.5" />
