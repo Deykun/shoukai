@@ -33,6 +33,7 @@ export const NodeHandleShortcut = ({
 }: Props) => {
   const { setInsideRef, isOpen, setIsOpen } = useOpenWithOutsideClick(false);
   const color = COLOR_BY_SEARCH_TYPE[shortcut.type];
+  const triggers = shortcut.triggers.filter(Boolean);
 
   return (
     <>
@@ -45,15 +46,28 @@ export const NodeHandleShortcut = ({
         onClick={() => setIsOpen(!isOpen)}
         isDisabled
       >
-        <span
-          className={cn(
-            "flex-shrink-0 max-w-[120px]",
-            "mr-auto",
-            "text-[8px] line-clamp-1 break-all",
-          )}
-        >
-          {shortcut.triggers.join(", ")}
-        </span>{" "}
+        {triggers.length > 0 && (
+          <span
+            className={cn(
+              "flex gap-0.5",
+              "flex-shrink-0 max-w-[120px] mr-auto",
+              "overflow-hidden",
+            )}
+          >
+            {triggers.map((trigger) => (
+              <span
+                key={trigger}
+                className={cn(
+                  "flex-shrink-0 px-1 py-0.5",
+                  "rounded bg-[#e8eedd]",
+                  "text-[8px] leading-none whitespace-nowrap",
+                )}
+              >
+                {trigger}
+              </span>
+            ))}
+          </span>
+        )}
         <span className="line-clamp-1 break-all">
           {shortcut.name || NO_BREAK_SPACE}
         </span>
