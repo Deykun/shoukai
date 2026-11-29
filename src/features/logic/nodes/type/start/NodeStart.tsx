@@ -49,6 +49,7 @@ export function NodeStart({ id, type, selected, data }: Props) {
       <NodeHandlesWrapper
         label="Shortcuts"
         about="If a phrase starts or ends with a keyword, the shortcut is activated and the default flow is stopped. For example, typing 'g' will open Google with the phrase and skip the entire flow."
+        isCollapsible
       >
         {data.shortcuts.map((shortcut) => (
           <NodeHandleShortcut
