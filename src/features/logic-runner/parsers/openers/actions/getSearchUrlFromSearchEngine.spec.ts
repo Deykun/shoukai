@@ -121,9 +121,15 @@ describe("getSearchUrlFromSearchEngine", () => {
       );
     });
 
-    it("ignores passed phrase when phrase has no placeholder", () => {
+    it("uses passed phrase when phrase has no placeholder", () => {
       expect(getUrl(google, "cat", "dog")).toBe(
-        "https://www.google.com/search?q=cat",
+        "https://www.google.com/search?q=dog",
+      );
+    });
+
+    it("uses passed phrase for raw placeholder", () => {
+      expect(getUrl(google, "{{phrase|raw}}", "g dog")).toBe(
+        "https://www.google.com/search?q=g dog",
       );
     });
   });

@@ -38,16 +38,9 @@ export const executeNode = ({ nodeId, data }: Params) => {
 
       hasShortcutActive = true;
 
-      const livePhrase = resolveReferences(shortcutStatus.phraseToUse);
-      console.log("shortcut.phrase", shortcut.phrase);
-      console.log("shortcutStatus.phraseToUse", shortcutStatus.phraseToUse);
-      console.log("livePhrase", livePhrase);
-      console.log(
-        "s",
-        resolveReferences(
-          shortcutStatus.getSearchUrl(shortcutStatus.phraseToUse),
-        ),
-      );
+      const livePhrase = shortcut.phrase.includes("|raw")
+        ? resolveReferences(shortcut.phrase)
+        : resolveReferences(shortcutStatus.phraseToUse);
 
       urlToOpen = shortcutStatus.getSearchUrl(livePhrase);
     } else {

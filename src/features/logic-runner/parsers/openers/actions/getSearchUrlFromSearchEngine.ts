@@ -74,11 +74,11 @@ export const getSearchUrlFromSearchEngine = ({
 
   return {
     getSearchUrl: (passedPhrase = "") => {
-      if (phrase) {
+      if (phrase?.includes("{{phrase}}")) {
         return getSearchUrl(phrase.replaceAll("{{phrase}}", passedPhrase));
       }
 
-      return getSearchUrl(passedPhrase || "");
+      return getSearchUrl(passedPhrase || phrase || "");
     },
   };
 };
