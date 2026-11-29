@@ -46,7 +46,7 @@ const PanelFlow = ({
       ref={insideRef}
       className={cn(
         "fixed bottom-0 left-0 z-10",
-        "w-full max-h-dvh overflow-auto",
+        "w-full max-h-[calc(100dvh-2rem)] overflow-auto",
         "bg-[#f5f9ef] rounded-t-xl",
         "flow-ui-border",
         "translate-y-0 starting:translate-y-full",
