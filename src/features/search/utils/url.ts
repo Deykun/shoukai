@@ -14,7 +14,7 @@ export const getInitDataFromSearchParams = () => {
   const searchParams = new URL(location.href).searchParams;
 
   if (searchParams.has("s")) {
-    init.searchPhrase = decodeURI(searchParams.get("s") || "");
+    init.searchPhrase = searchParams.get("s") || "";
   }
 
   return init;
@@ -24,7 +24,7 @@ export const getSearchParamsFromData = ({ searchPhrase }: SupportedParams) => {
   const searchParts = [];
 
   if (searchPhrase) {
-    searchParts.push(`s=${encodeURI(searchPhrase)}`);
+    searchParts.push(`s=${encodeURIComponent(searchPhrase)}`);
   }
 
   return `?${searchParts.join("&")}`;
