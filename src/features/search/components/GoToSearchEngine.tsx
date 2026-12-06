@@ -17,7 +17,6 @@ import IconBing from "@/components/Icons/IconBing";
 import useSearchStore from "@/features/search/stores/searchStore";
 
 const linkParams = {
-  target: "_blank",
   rel: "noreferrer noopener",
 };
 
@@ -39,7 +38,6 @@ const GoToSearchEngine = () => {
         label={t("search.bing")}
         labelPosition="bottom"
       >
-        {" "}
         <IconBing />
       </ButtonIcon>
       <ButtonIcon
@@ -48,7 +46,6 @@ const GoToSearchEngine = () => {
         label={t("search.duckduckgo")}
         labelPosition="bottom"
       >
-        {" "}
         <IconDuckDuckGo />
       </ButtonIcon>
       <ButtonIcon
@@ -57,7 +54,6 @@ const GoToSearchEngine = () => {
         label={t("search.google")}
         labelPosition="bottom"
       >
-        {" "}
         <IconGoogle />
       </ButtonIcon>
       <ButtonIcon
@@ -65,7 +61,6 @@ const GoToSearchEngine = () => {
         label={t("search.yandex")}
         labelPosition="bottom"
       >
-        {" "}
         <IconYandex />
       </ButtonIcon>
     </section>

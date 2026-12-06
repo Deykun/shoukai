@@ -22,9 +22,7 @@ const SearchNoText = () => {
     <section className="flex flex-row justify-end gap-2">
       <ButtonText
         href={getDefaultSearchUrl("search-image", searchPhrase)}
-        target="_blank"
         rel="noreferrer noopener"
-        title="Google Image"
         isPromoted={metaResults.some(({ tag }) => tag === "image")}
       >
         <IconSearchCamera />
@@ -32,9 +30,7 @@ const SearchNoText = () => {
       </ButtonText>
       <ButtonText
         href={getDefaultSearchUrl("search-location", searchPhrase)}
-        target="_blank"
         rel="noreferrer noopener"
-        title="Google Maps"
         isPromoted={metaResults.some(({ tag }) => tag === "location")}
       >
         <IconSearchMap />
