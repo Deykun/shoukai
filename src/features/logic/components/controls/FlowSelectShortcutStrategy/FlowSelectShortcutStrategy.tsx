@@ -59,11 +59,17 @@ export const FlowSelectShortcutStrategy = ({ value, onChange }: Props) => {
       <div>
         <p className={rowLabelClassName}>Place</p>
         <div className={rowClassName}>
-          {PLACES.map((place) => {
+          {PLACES.map((place, index) => {
             const Icon = ICON_BY_PLACE[place];
 
             return place === value.place ? (
-              <ButtonText key={place} className="h-8 capitalize" isActive>
+              <ButtonText
+                key={place}
+                className={cn("h-8", "capitalize", {
+                  "!rounded-l-full": index === 0,
+                })}
+                isActive
+              >
                 <Icon />
                 <span>{place}</span>
               </ButtonText>

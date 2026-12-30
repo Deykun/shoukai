@@ -105,8 +105,8 @@ describe("getSearchUrlFromSearchEngine", () => {
       );
     });
 
-    it("returns empty query when no phrases", () => {
-      expect(getUrl(google)).toBe("https://www.google.com/search?q=");
+    it("skips query param when no phrases", () => {
+      expect(getUrl(google)).toBe("https://www.google.com/search?");
     });
 
     it("replaces {{phrase}} with passed phrase", () => {

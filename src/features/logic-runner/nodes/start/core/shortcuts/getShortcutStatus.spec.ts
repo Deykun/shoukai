@@ -27,8 +27,15 @@ describe("getShortcutStatus", () => {
     });
   });
 
-  it("does not activate for trigger alone", () => {
-    expect(getShortcutStatus("g", shortcut)).toEqual({ isActive: false });
+  it("activates with an empty phrase for trigger alone", () => {
+    expect(getShortcutStatus("g", shortcut)).toMatchObject({
+      isActive: true,
+      phraseToUse: "",
+    });
+    expect(getShortcutStatus(" g ", shortcut)).toMatchObject({
+      isActive: true,
+      phraseToUse: "",
+    });
   });
 
   it("does not activate when trigger is in the middle or glued to a word", () => {
@@ -89,7 +96,10 @@ describe("getShortcutStatus", () => {
         isActive: true,
         phraseToUse: "example",
       });
-      expect(getShortcutStatus("g", both)).toEqual({ isActive: false });
+      expect(getShortcutStatus("g", both)).toMatchObject({
+        isActive: true,
+        phraseToUse: "",
+      });
     });
 
     it("no space required: prefers the longest trigger and skips empty ones", () => {

@@ -1,4 +1,4 @@
-import { memo, useState } from "react";
+import { memo, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import clsx from "clsx";
 
@@ -12,6 +12,7 @@ import useEffectChange from "@/hooks/useEffectChange";
 import useAppStore, { toggleSettingsPane } from "@/stores/appStore";
 import useSearchStore, {
   setSearchPhrase,
+  setSearchPhraseDraft,
 } from "@/features/search/stores/searchStore";
 import { getSearchParamsFromData } from "@/features/search/utils/url";
 import { cn } from "@/utils/tailwind";
@@ -20,8 +21,9 @@ const searchTitle = "shoukai - personalized search";
 
 const SearchBar = () => {
   const areSettingsOpen = useAppStore((state) => state.topPane === "settings");
+
   const searchPhrase = useSearchStore((state) => state.searchPhrase);
-  const [inputValue, setInputValue] = useState(searchPhrase);
+  const searchPhraseDraft = useSearchStore((state) => state.searchPhraseDraft);
 
   const { t } = useTranslation();
 
@@ -40,15 +42,24 @@ const SearchBar = () => {
   const handleSubmit = (event: React.SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    setSearchPhrase(inputValue);
+    setSearchPhrase(searchPhraseDraft);
 
-    updateBrowserData(inputValue);
+    updateBrowserData(searchPhraseDraft);
   };
 
-  useEffectChange(() => {
-    setInputValue(searchPhrase);
+  useEffect(() => {
+    const syncDraft = () =>
+      setSearchPhraseDraft(useSearchStore.getState().searchPhrase);
 
-    updateBrowserData(inputValue);
+    syncDraft();
+
+    return syncDraft;
+  }, []);
+
+  useEffectChange(() => {
+    setSearchPhraseDraft(searchPhrase);
+
+    updateBrowserData(searchPhraseDraft);
   }, [searchPhrase]);
 
   return (
@@ -66,8 +77,8 @@ const SearchBar = () => {
         onSubmit={handleSubmit}
       >
         <input
-          value={inputValue}
-          onChange={(e) => setInputValue(e.target.value || "")}
+          value={searchPhraseDraft}
+          onChange={(e) => setSearchPhraseDraft(e.target.value || "")}
           placeholder={t("search.inputPlaceholder")}
           className={clsx(
             "w-full py-4 px-6 pr-12 outline-none",
