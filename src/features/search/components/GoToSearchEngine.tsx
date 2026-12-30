@@ -22,10 +22,12 @@ const linkParams = {
 
 const GoToSearchEngine = () => {
   const searchPhrase = useSearchStore((state) => state.searchPhrase);
+  const searchPhraseDraft = useSearchStore((state) => state.searchPhraseDraft);
+  const searchPhraseToUse = searchPhraseDraft || searchPhrase;
 
   const { t } = useTranslation();
 
-  if (!searchPhrase) {
+  if (!searchPhraseToUse) {
     return null;
   }
 
@@ -33,7 +35,7 @@ const GoToSearchEngine = () => {
     <section className="sm:sticky sm:top-3 flex flex-row justify-end items-center gap-1">
       <span className="text-xs opacity-50">{t("search.openWith")}</span>
       <ButtonIcon
-        href={getBingSearchUrl(searchPhrase)}
+        href={getBingSearchUrl(searchPhraseToUse)}
         {...linkParams}
         label={t("search.bing")}
         labelPosition="bottom"
@@ -41,7 +43,7 @@ const GoToSearchEngine = () => {
         <IconBing />
       </ButtonIcon>
       <ButtonIcon
-        href={getDuckDuckGoSearchUrl(searchPhrase)}
+        href={getDuckDuckGoSearchUrl(searchPhraseToUse)}
         {...linkParams}
         label={t("search.duckduckgo")}
         labelPosition="bottom"
@@ -49,7 +51,7 @@ const GoToSearchEngine = () => {
         <IconDuckDuckGo />
       </ButtonIcon>
       <ButtonIcon
-        href={getGoogleSearchUrl(searchPhrase)}
+        href={getGoogleSearchUrl(searchPhraseToUse)}
         {...linkParams}
         label={t("search.google")}
         labelPosition="bottom"
@@ -57,7 +59,7 @@ const GoToSearchEngine = () => {
         <IconGoogle />
       </ButtonIcon>
       <ButtonIcon
-        href={getYandexSearchUrl(searchPhrase)}
+        href={getYandexSearchUrl(searchPhraseToUse)}
         label={t("search.yandex")}
         labelPosition="bottom"
       >

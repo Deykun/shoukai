@@ -1,2 +1,2 @@
 export const getChatGPTSearchUrl = (phrase: string) =>
-  `https://chatgpt.com/?q=${phrase}`;
+  `https://chatgpt.com/?${phrase ? `q=${phrase}` : ""}`;

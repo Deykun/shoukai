@@ -85,9 +85,15 @@ export const getShortcutStatus = (
   searchPhrase: string,
   shortcut: ShoukaiShortcut,
 ): Response => {
-  const phraseToUse = getPhraseWithoutTrigger(searchPhrase, shortcut);
+  // Trigger alone still activates the shortcut, just with an empty phrase
+  const isExactTrigger = shortcut.triggers
+    .filter(Boolean)
+    .includes(searchPhrase.trim());
+  const phraseToUse = isExactTrigger
+    ? ""
+    : getPhraseWithoutTrigger(searchPhrase, shortcut);
 
-  if (!phraseToUse) {
+  if (phraseToUse === undefined) {
     return { isActive: false };
   }
 

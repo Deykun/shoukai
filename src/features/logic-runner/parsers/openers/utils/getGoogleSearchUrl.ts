@@ -1,2 +1,2 @@
 export const getGoogleSearchUrl = (phrase: string) =>
-  `https://www.google.com/search?q=${phrase}`;
+  `https://www.google.com/search?${phrase ? `q=${phrase}` : ""}`;

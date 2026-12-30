@@ -64,9 +64,15 @@ export const FlowSelectSearchToOpen = ({ value, onChange }: Props) => {
       <div>
         <p className={rowLabelClassName}>Type</p>
         <div className={rowClassName}>
-          {SEARCH_ENGINE_TO_OPEN_TYPES.map((type) =>
+          {SEARCH_ENGINE_TO_OPEN_TYPES.map((type, index) =>
             type === value.type ? (
-              <ButtonText key={type} className="h-8" isActive>
+              <ButtonText
+                key={type}
+                className={cn("h-8", {
+                  "!rounded-l-full": index === 0,
+                })}
+                isActive
+              >
                 <IconSearchType type={type} />
                 <span>{t(`searchToOpen.${type}`)}</span>
               </ButtonText>
@@ -88,9 +94,15 @@ export const FlowSelectSearchToOpen = ({ value, onChange }: Props) => {
         <p className={rowLabelClassName}>Search engine</p>
         <div className={rowClassName}>
           {/* IconLogo falls back to results icon for defaultSearch, same as SearchEnginePicker */}
-          {searchEngines.map((searchEngine) =>
+          {searchEngines.map((searchEngine, index) =>
             searchEngine === value.searchEngine ? (
-              <ButtonText key={searchEngine} className="h-8" isActive>
+              <ButtonText
+                key={searchEngine}
+                className={cn("h-8", {
+                  "!rounded-r-full": index === searchEngines.length - 1,
+                })}
+                isActive
+              >
                 <IconLogo id={searchEngine} />
                 <span>{t(`search.${searchEngine}`)}</span>
               </ButtonText>

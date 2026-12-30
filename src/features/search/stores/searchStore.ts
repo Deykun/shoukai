@@ -8,6 +8,7 @@ import { getInitDataFromSearchParams } from "@/features/search/utils/url";
 
 type SearchStoreState = {
   searchPhrase: string;
+  searchPhraseDraft: string;
   meta: {
     input: Tag[];
     results: Tag[];
@@ -20,26 +21,35 @@ export const useSearchStore = create<SearchStoreState>()(
     () =>
       ({
         searchPhrase: getInitDataFromSearchParams().searchPhrase,
+        searchPhraseDraft: getInitDataFromSearchParams().searchPhrase,
         meta: {
           input: getMetaFromSearchPhrase(
-            getInitDataFromSearchParams().searchPhrase
+            getInitDataFromSearchParams().searchPhrase,
           ),
           results: [],
         },
         results: [],
-      } as SearchStoreState),
-    { name: "searchStore" }
-  )
+      }) as SearchStoreState,
+    { name: "searchStore" },
+  ),
 );
 
 export const setSearchPhrase = (value: string) => {
   useSearchStore.setState((state) => ({
     ...state,
     searchPhrase: value,
+    searchPhraseDraft: value,
     meta: {
       input: getMetaFromSearchPhrase(value),
       results: [],
     },
+  }));
+};
+
+export const setSearchPhraseDraft = (value: string) => {
+  useSearchStore.setState((state) => ({
+    ...state,
+    searchPhraseDraft: value,
   }));
 };
 
