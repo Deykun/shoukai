@@ -1,4 +1,4 @@
-import { SupportedSearchEngineText } from "@/constants";
+import { SupportedShoukaiSearchEngineText } from "@/types/supported/text-engines";
 
 export const getBingSearchUrl = (phrase: string, key?: string) =>
   `https://www.bing.com/search?${phrase ? `q=${encodeURI(phrase)}` : ""}${
@@ -31,7 +31,7 @@ export const getYandexSearchUrl = (phrase: string, key?: string) =>
   }`;
 
 export const getSearchUrlGetterBySearchEngine = (
-  searchEngine: "default" | SupportedSearchEngineText,
+  searchEngine: "default" | SupportedShoukaiSearchEngineText,
 ) => {
   if (searchEngine === "bing") {
     return getBingSearchUrl;

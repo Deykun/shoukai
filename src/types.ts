@@ -1,4 +1,4 @@
-import { SupportedSearchEngineText } from "./constants";
+import { SupportedShoukaiSearchEngineText } from "./types/supported/text-engines";
 
 export type GetResultScoreParams = { phrase: string; title: string };
 
@@ -36,7 +36,7 @@ export type SearchRecipe = {
 export type UserSearchRecipe = {
   id: string;
   isActive: boolean;
-  searchEngine?: SupportedSearchEngineText;
+  searchEngine?: SupportedShoukaiSearchEngineText;
 };
 
 export type ShoukaiSearchRecipe = SearchRecipe & UserSearchRecipe;

@@ -1,4 +1,4 @@
-import { ShoukaiNodeData } from "../../nodes/type/types";
+import { ShoukaiNode, ShoukaiNodeData } from "../../nodes/type/types";
 import { getIsNodeDataValid } from "../../nodes/utils/getIsNodeDataValid";
 import { getDeepMerged, getWithoutPath } from "../../utils/object";
 import type { DeepPartial, ObjectPath } from "../../utils/typescript";
@@ -34,10 +34,11 @@ const setNodeData = (
       cache: pickedNode.cache,
       nodes: state.nodes.map((node, index) =>
         index === pickedNode.nodeIndex
-          ? {
+          ? // `as` is safe here: Zod already verified the data against this node's schema
+            ({
               ...node,
               data: validated.data,
-            }
+            } as ShoukaiNode)
           : node,
       ),
     };
