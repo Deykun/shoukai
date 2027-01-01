@@ -17,6 +17,8 @@ export const useFormulaBuilderReferenceTooltip = ({ references }: Params) => {
   } | null>(null);
 
   useEffect(() => {
+    // Own marker instead of a ref passed from the parent - tooltip logic stays
+    // encapsulated and the parent doesn't have to expose anything for it
     const parent = ref.current?.parentElement;
     if (!parent) return;
 
@@ -29,15 +31,25 @@ export const useFormulaBuilderReferenceTooltip = ({ references }: Params) => {
       );
     };
 
-    const handlePointerLeave = () => setTooltipTarget(null);
+    const handleHide = () => setTooltipTarget(null);
 
     // Pointer move fires only while the pointer is over the parent
     parent.addEventListener("pointermove", handlePointerMove);
-    parent.addEventListener("pointerleave", handlePointerLeave);
+    parent.addEventListener("pointerleave", handleHide);
+    // Text under a resting pointer changes or moves without a pointer move
+    parent.addEventListener("input", handleHide);
+    parent.addEventListener("keydown", handleHide);
+    // Scroll doesn't bubble, capture catches the panel scroll
+    window.addEventListener("scroll", handleHide, true);
+    window.addEventListener("resize", handleHide);
 
     return () => {
       parent.removeEventListener("pointermove", handlePointerMove);
-      parent.removeEventListener("pointerleave", handlePointerLeave);
+      parent.removeEventListener("pointerleave", handleHide);
+      parent.removeEventListener("input", handleHide);
+      parent.removeEventListener("keydown", handleHide);
+      window.removeEventListener("scroll", handleHide, true);
+      window.removeEventListener("resize", handleHide);
     };
   }, []);
 
