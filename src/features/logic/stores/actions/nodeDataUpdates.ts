@@ -34,7 +34,7 @@ const setNodeData = (
       cache: pickedNode.cache,
       nodes: state.nodes.map((node, index) =>
         index === pickedNode.nodeIndex
-          ? // Data passed the full schema of this node type, the result type is just looser
+          ? // `as` is safe here: Zod already verified the data against this node's schema
             ({
               ...node,
               data: validated.data,
