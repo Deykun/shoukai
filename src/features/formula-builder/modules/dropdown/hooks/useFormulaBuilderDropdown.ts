@@ -3,7 +3,7 @@ import { SyntheticEvent, useCallback, useState } from "react";
 import {
   CaretPositionStatus,
   getCaretPositionStatus,
-} from "../utils/getCaretPositionStatus";
+} from "../../../utils/getCaretPositionStatus";
 import { ReferenceConfig } from "@/features/logic/constants";
 
 type Props = {

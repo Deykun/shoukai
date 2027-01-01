@@ -5,6 +5,7 @@ export type MaybeReference = Reference | (string & {}) | undefined;
 export type ReferenceConfig = {
   value: Reference;
   label: string;
+  description?: string;
   type: "string" | "number";
 };
 
@@ -13,5 +14,12 @@ export const VARIABLE_REFERENCES: Record<
   ReferenceConfig[]
 > = {
   EMPTY: [],
-  DEFAULT: [{ value: "{{phrase}}", label: "Phrase", type: "string" }],
+  DEFAULT: [
+    {
+      value: "{{phrase}}",
+      label: "Phrase",
+      description: "Search phrase",
+      type: "string",
+    },
+  ],
 };

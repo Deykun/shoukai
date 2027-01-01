@@ -1,10 +1,11 @@
 import { cn } from "@/utils/tailwind";
-import { useFormulaBuilderDropdown } from "../hooks/useFormulaBuilderDropdown";
+import { useFormulaBuilderDropdown } from "../modules/dropdown/hooks/useFormulaBuilderDropdown";
 import { resizeFormulaBuilder } from "../utils/resizeFormulaBuilder";
 import { focusFormulaBuilder } from "../utils/focusFormulaBuilder";
-import FormulaBuilderDropdown from "./dropdown/FormulaBuilderDropdown";
+import FormulaBuilderDropdown from "../modules/dropdown/components/FormulaBuilderDropdown";
 import { ChangeEvent, useCallback, useRef } from "react";
 import { FormulaBuilderValue } from "./value/FormulaBuilderValue";
+import { FormulaBuilderReferenceTooltip } from "../modules/reference-tooltip/components/FormulaBuilderReferenceTooltip";
 import { ReferenceConfig } from "@/features/logic/constants";
 
 type Props = {
@@ -82,6 +83,7 @@ export const FormulaBuilder = (props: Props) => {
           value={value}
           references={references}
         />
+        <FormulaBuilderReferenceTooltip references={references} />
         <textarea
           className={cn(
             SHARED_STYLES,

@@ -6,6 +6,7 @@ import {
   REFERENCE_END,
   REFERENCE_START,
 } from "@/features/formula-builder/constants";
+import { HTML_REFERENCE_DATA_ATTRIBUTE } from "@/features/formula-builder/core/constants";
 
 type Props = Pick<Extract<Chunk, { type: "reference" }>, "reference" | "state">;
 
@@ -24,6 +25,7 @@ export const FormulaBuilderValueReference = memo(
           },
           "starting:bg-transparent duration-500",
         )}
+        {...{ [HTML_REFERENCE_DATA_ATTRIBUTE]: reference }}
       >
         {REFERENCE_START}
         {variablePath.split(".").map((part, index, parts) => {
