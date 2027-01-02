@@ -1,0 +1,39 @@
+import { cn } from "@/utils/tailwind";
+
+import useGetActiveShortcut from "../hooks/useGetActiveShortcut";
+import useResizeMessage from "../hooks/useResizeMessage";
+
+import ActiveShortcutHintContent from "./ActiveShortcutHintContent";
+
+type Props = {
+  className?: string;
+};
+
+const ActiveShortcutHint = ({ className }: Props) => {
+  const activeShortcut = useGetActiveShortcut();
+  const ref = useResizeMessage<HTMLDivElement>();
+
+  if (!activeShortcut) {
+    return null;
+  }
+
+  return (
+    <div
+      ref={ref}
+      className={cn(
+        "fixed top-5 left-1/2 -translate-x-1/2",
+        // w-max, otherwise left-1/2 caps the width at half of the viewport
+        "w-max max-w-[min(700px,calc(100vw-2rem))]",
+        // No padding here, it would not let the width start from zero
+        "bg-white rounded-2xl overflow-hidden",
+        // The width itself is set by useResizeMessage
+        "transition-[width] duration-300 ease-out motion-reduce:transition-none",
+        className,
+      )}
+    >
+      <ActiveShortcutHintContent activeShortcut={activeShortcut} />
+    </div>
+  );
+};
+
+export default ActiveShortcutHint;

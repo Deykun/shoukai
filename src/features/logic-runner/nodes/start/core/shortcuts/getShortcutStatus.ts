@@ -6,6 +6,7 @@ type Response =
   | {
       isActive: true;
       phraseToUse: string;
+      getPhrase: (phrase: string) => string;
       getSearchUrl: (phrase: string) => string;
     }
   | {
@@ -97,10 +98,10 @@ export const getShortcutStatus = (
     return { isActive: false };
   }
 
-  const { getSearchUrl } = getSearchUrlFromSearchEngine({
+  const { getPhrase, getSearchUrl } = getSearchUrlFromSearchEngine({
     searchEngineToOpen: shortcut,
     phrase: shortcut.phrase,
   });
 
-  return { isActive: true, phraseToUse, getSearchUrl };
+  return { isActive: true, phraseToUse, getPhrase, getSearchUrl };
 };
