@@ -17,6 +17,7 @@ import GoToSearchEngine from "@/features/search/components/GoToSearchEngine";
 import SearchSettings from "@/features/search/components/SearchSettings/SearchSettings";
 import SidebarWikipedia from "@/features/wikipedia/components/SidebarWikipedia";
 import { cn } from "@/utils/tailwind";
+import ActiveShortcutHint from "@/features/logic-runner-preview/components/ActiveShortcutHint";
 
 const SearchPage = () => {
   const searchPhrase = useSearchStore((state) => state.searchPhrase);
@@ -46,6 +47,7 @@ const SearchPage = () => {
         >
           <Logo />
           <SearchBar />
+          <ActiveShortcutHint />
           <main className="mt-10">
             <div
               className={cn(
@@ -55,7 +57,7 @@ const SearchPage = () => {
               )}
             >
               <SearchResultsSummary />
-              <SearchNoText />
+              <SearchNoText className="sm:ml-auto" />
             </div>
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-5">
               <div

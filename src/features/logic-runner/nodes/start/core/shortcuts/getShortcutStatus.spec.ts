@@ -43,6 +43,34 @@ describe("getShortcutStatus", () => {
     expect(getShortcutStatus("gexample", shortcut).isActive).toBe(false);
   });
 
+  it("ignores case of the typed trigger and keeps case of the phrase", () => {
+    expect(getShortcutStatus("G Example", shortcut)).toMatchObject({
+      isActive: true,
+      phraseToUse: "Example",
+    });
+    expect(getShortcutStatus("Example G", shortcut)).toMatchObject({
+      isActive: true,
+      phraseToUse: "Example",
+    });
+    expect(getShortcutStatus("G", shortcut)).toMatchObject({
+      isActive: true,
+      phraseToUse: "",
+    });
+  });
+
+  it("matches triggers saved in upper case", () => {
+    const upper: ShoukaiShortcut = { ...shortcut, triggers: ["Google"] };
+
+    expect(getShortcutStatus("google Example", upper)).toMatchObject({
+      isActive: true,
+      phraseToUse: "Example",
+    });
+    expect(getShortcutStatus("GOOGLE", upper)).toMatchObject({
+      isActive: true,
+      phraseToUse: "",
+    });
+  });
+
   describe("detectionStrategy", () => {
     const withStrategy = (
       detectionStrategy: ShoukaiShortcut["detectionStrategy"],
@@ -115,50 +143,75 @@ describe("getShortcutStatus", () => {
       expect(getShortcutStatus("cats", start).isActive).toBe(false);
     });
 
-    it("middle: matches only a trigger surrounded by words", () => {
-      const middle = withStrategy({
-        place: "middle",
-        shouldRequireSpace: true,
-      });
+    it("all: matches a trigger word anywhere in the phrase", () => {
+      const all = withStrategy({ place: "all", shouldRequireSpace: true });
 
-      expect(getShortcutStatus("an g example", middle)).toMatchObject({
+      expect(getShortcutStatus("an g example", all)).toMatchObject({
         isActive: true,
         phraseToUse: "an example",
       });
-      expect(getShortcutStatus("g example", middle).isActive).toBe(false);
-      expect(getShortcutStatus("example g", middle).isActive).toBe(false);
-      expect(getShortcutStatus("angexample", middle).isActive).toBe(false);
+      expect(getShortcutStatus("g example", all)).toMatchObject({
+        isActive: true,
+        phraseToUse: "example",
+      });
+      expect(getShortcutStatus("example g", all)).toMatchObject({
+        isActive: true,
+        phraseToUse: "example",
+      });
+      expect(getShortcutStatus("An G Example", all)).toMatchObject({
+        isActive: true,
+        phraseToUse: "An Example",
+      });
+      expect(getShortcutStatus("angexample", all).isActive).toBe(false);
+      expect(getShortcutStatus("gexample", all).isActive).toBe(false);
     });
 
-    it("middle, no space required: matches trigger glued inside the phrase", () => {
-      const middle = withStrategy(
-        { place: "middle", shouldRequireSpace: false },
-        ["site:"],
-      );
+    it("all, no space required: matches trigger glued anywhere in the phrase", () => {
+      const all = withStrategy({ place: "all", shouldRequireSpace: false }, [
+        "site:",
+      ]);
 
+      expect(getShortcutStatus("site:example.com", all)).toMatchObject({
+        isActive: true,
+        phraseToUse: "example.com",
+      });
+      expect(getShortcutStatus("site:example.com phrase", all)).toMatchObject({
+        isActive: true,
+        phraseToUse: "example.com phrase",
+      });
+      expect(getShortcutStatus("site: example.com", all)).toMatchObject({
+        isActive: true,
+        phraseToUse: "example.com",
+      });
       expect(
-        getShortcutStatus("something site:example.com", middle),
+        getShortcutStatus("something site:example.com", all),
+      ).toMatchObject({ isActive: true, phraseToUse: "something example.com" });
+      expect(
+        getShortcutStatus("something site: example.com", all),
       ).toMatchObject({
         isActive: true,
         phraseToUse: "something example.com",
       });
       expect(
-        getShortcutStatus("something site: example.com", middle),
-      ).toMatchObject({
-        isActive: true,
-        phraseToUse: "something example.com",
-      });
-      expect(
-        getShortcutStatus("something site:example.com more", middle),
+        getShortcutStatus("something site:example.com more", all),
       ).toMatchObject({
         isActive: true,
         phraseToUse: "something example.com more",
       });
-      expect(
-        getShortcutStatus("site:example.com something", middle).isActive,
-      ).toBe(false);
-      expect(getShortcutStatus("something site:", middle).isActive).toBe(false);
-      expect(getShortcutStatus("something example.com", middle).isActive).toBe(
+      expect(getShortcutStatus("something site:", all)).toMatchObject({
+        isActive: true,
+        phraseToUse: "something",
+      });
+      expect(getShortcutStatus("SITE:Example.com Phrase", all)).toMatchObject({
+        isActive: true,
+        phraseToUse: "Example.com Phrase",
+      });
+      // Lower cased "İ" is longer, the cut still has to be in the right place
+      expect(getShortcutStatus("İi Site:Example.com", all)).toMatchObject({
+        isActive: true,
+        phraseToUse: "İi Example.com",
+      });
+      expect(getShortcutStatus("something example.com", all).isActive).toBe(
         false,
       );
     });

@@ -46,7 +46,7 @@ const shortcutBaseSchema = z.object({
   triggers: z.array(z.string()),
   phrase: z.string(),
   detectionStrategy: z.object({
-    place: z.enum(["start", "end", "both", "middle"]),
+    place: z.enum(["start", "end", "both", "all"]),
     shouldRequireSpace: z.boolean(),
   }),
 });

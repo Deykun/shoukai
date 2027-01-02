@@ -1,3 +1,5 @@
+import { escapeRegExp } from "lodash";
+
 import { ShoukaiShortcut } from "@/features/logic/nodes/type/schema";
 
 import { getSearchUrlFromSearchEngine } from "@/features/logic-runner/parsers/openers/actions/getSearchUrlFromSearchEngine";
@@ -6,11 +8,20 @@ type Response =
   | {
       isActive: true;
       phraseToUse: string;
+      getPhrase: (phrase: string) => string;
       getSearchUrl: (phrase: string) => string;
     }
   | {
       isActive: false;
     };
+
+// Lower cased, so the phrase can be typed in any case
+// Longest first, so "google" wins over "g" when space is not required
+const getTriggers = (shortcut: ShoukaiShortcut) =>
+  shortcut.triggers
+    .filter(Boolean)
+    .map((trigger) => trigger.toLowerCase())
+    .sort((a, b) => b.length - a.length);
 
 const getPhraseWithoutTrigger = (
   searchPhrase: string,
@@ -19,15 +30,13 @@ const getPhraseWithoutTrigger = (
   const { place, shouldRequireSpace } = shortcut.detectionStrategy;
   const words = searchPhrase.trim().split(/\s+/);
   const phrase = words.join(" ");
-  // Longest first, so "google" wins over "g" when space is not required
-  const triggers = shortcut.triggers
-    .filter(Boolean)
-    .sort((a, b) => b.length - a.length);
+  // Only for matching, returned phrase keeps its case
+  const lowerPhrase = phrase.toLowerCase();
+  const triggers = getTriggers(shortcut);
 
-  if (place === "middle" && shouldRequireSpace) {
-    const triggerIndex = words.findIndex(
-      (word, index) =>
-        index > 0 && index < words.length - 1 && triggers.includes(word),
+  if (place === "all" && shouldRequireSpace) {
+    const triggerIndex = words.findIndex((word) =>
+      triggers.includes(word.toLowerCase()),
     );
 
     return triggerIndex === -1
@@ -35,14 +44,15 @@ const getPhraseWithoutTrigger = (
       : words.filter((_, index) => index !== triggerIndex).join(" ");
   }
 
-  if (place === "middle") {
-    // Glued trigger still needs text on both sides, otherwise it is start/end
+  if (place === "all") {
+    // Glued trigger matches anywhere: start, end or inside the phrase
     const match = triggers
-      .map((trigger) => ({ trigger, index: phrase.indexOf(trigger, 1) }))
-      .find(
-        ({ trigger, index }) =>
-          index !== -1 && index + trigger.length < phrase.length,
-      );
+      .map((trigger) => ({
+        trigger,
+        // Index in the original phrase, lower casing can change its length
+        index: phrase.search(new RegExp(escapeRegExp(trigger), "i")),
+      }))
+      .find(({ index }) => index !== -1);
 
     if (!match) {
       return undefined;
@@ -51,14 +61,14 @@ const getPhraseWithoutTrigger = (
     const before = phrase.slice(0, match.index);
     const after = phrase.slice(match.index + match.trigger.length);
 
-    return `${before}${after}`.replace(/\s+/g, " ");
+    return `${before}${after}`.replace(/\s+/g, " ").trim();
   }
 
   const space = shouldRequireSpace ? " " : "";
 
   if (place !== "end") {
     const trigger = triggers.find((trigger) =>
-      phrase.startsWith(`${trigger}${space}`),
+      lowerPhrase.startsWith(`${trigger}${space}`),
     );
     const phraseToUse = trigger && phrase.slice(trigger.length).trim();
 
@@ -69,7 +79,7 @@ const getPhraseWithoutTrigger = (
 
   if (place !== "start") {
     const trigger = triggers.find((trigger) =>
-      phrase.endsWith(`${space}${trigger}`),
+      lowerPhrase.endsWith(`${space}${trigger}`),
     );
     const phraseToUse = trigger && phrase.slice(0, -trigger.length).trim();
 
@@ -86,9 +96,9 @@ export const getShortcutStatus = (
   shortcut: ShoukaiShortcut,
 ): Response => {
   // Trigger alone still activates the shortcut, just with an empty phrase
-  const isExactTrigger = shortcut.triggers
-    .filter(Boolean)
-    .includes(searchPhrase.trim());
+  const isExactTrigger = getTriggers(shortcut).includes(
+    searchPhrase.trim().toLowerCase(),
+  );
   const phraseToUse = isExactTrigger
     ? ""
     : getPhraseWithoutTrigger(searchPhrase, shortcut);
@@ -97,10 +107,10 @@ export const getShortcutStatus = (
     return { isActive: false };
   }
 
-  const { getSearchUrl } = getSearchUrlFromSearchEngine({
+  const { getPhrase, getSearchUrl } = getSearchUrlFromSearchEngine({
     searchEngineToOpen: shortcut,
     phrase: shortcut.phrase,
   });
 
-  return { isActive: true, phraseToUse, getSearchUrl };
+  return { isActive: true, phraseToUse, getPhrase, getSearchUrl };
 };

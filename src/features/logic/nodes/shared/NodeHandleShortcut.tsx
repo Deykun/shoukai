@@ -106,7 +106,10 @@ export const NodeHandleShortcut = ({
               onChange={(next) => {
                 onChange({
                   triggers: getUnique(
-                    next.split(" ").flatMap((nextPart) => nextPart.split(",")),
+                    next
+                      .toLowerCase()
+                      .split(" ")
+                      .flatMap((nextPart) => nextPart.split(",")),
                   ),
                 });
               }}

@@ -44,6 +44,7 @@ const searchUrlBuilders: SearchUrlBuilders = {
 };
 
 type Response = {
+  getPhrase: (phrase?: string) => string;
   getSearchUrl: (phrase?: string) => string;
 };
 
@@ -72,13 +73,16 @@ export const getSearchUrlFromSearchEngine = ({
     );
   }
 
-  return {
-    getSearchUrl: (passedPhrase = "") => {
-      if (phrase?.includes("{{phrase}}")) {
-        return getSearchUrl(phrase.replaceAll("{{phrase}}", passedPhrase));
-      }
+  const getPhrase = (passedPhrase = "") => {
+    if (phrase?.includes("{{phrase}}")) {
+      return phrase.replaceAll("{{phrase}}", () => passedPhrase);
+    }
 
-      return getSearchUrl(passedPhrase || phrase || "");
-    },
+    return passedPhrase || phrase || "";
+  };
+
+  return {
+    getPhrase,
+    getSearchUrl: (passedPhrase) => getSearchUrl(getPhrase(passedPhrase)),
   };
 };

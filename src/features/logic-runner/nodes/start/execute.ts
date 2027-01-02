@@ -6,7 +6,7 @@ import {
 } from "../../stores/useRunnerContextStore";
 import { ShoukaiShortcut } from "@/features/logic/nodes/type/schema";
 import { getShortcutStatus } from "./core/shortcuts/getShortcutStatus";
-import { resolveReferences } from "../../stores/actions/resolveReferences";
+import { getShortcutLivePhrase } from "./core/shortcuts/getShortcutLivePhrase";
 
 type Params = {
   runType: RunType;
@@ -28,7 +28,8 @@ export const executeNode = ({ nodeId, data }: Params) => {
   shortcuts.forEach((shortcut) => {
     const shortcutStatus = getShortcutStatus(searchPhrase, shortcut);
 
-    if (shortcutStatus.isActive) {
+    // First active wins, the rest is halted
+    if (shortcutStatus.isActive && !hasShortcutActive) {
       // Open URL
       setPartialHandleState({
         nodeId,
@@ -38,9 +39,10 @@ export const executeNode = ({ nodeId, data }: Params) => {
 
       hasShortcutActive = true;
 
-      const livePhrase = shortcut.phrase.includes("|raw")
-        ? resolveReferences(shortcut.phrase)
-        : resolveReferences(shortcutStatus.phraseToUse);
+      const livePhrase = getShortcutLivePhrase({
+        shortcut,
+        phraseToUse: shortcutStatus.phraseToUse,
+      });
 
       urlToOpen = shortcutStatus.getSearchUrl(livePhrase);
     } else {

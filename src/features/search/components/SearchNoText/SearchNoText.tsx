@@ -8,8 +8,13 @@ import IconSearchMap from "@/components/Icons/IconSearchMap";
 import useSearchStore from "@/features/search/stores/searchStore";
 import { getDefaultSearchUrl } from "@/features/logic-runner/parsers/openers/actions/getDefaultSearchUrl";
 import useSearchSettingsStore from "../../stores/searchSettingsStore";
+import { cn } from "@/utils/tailwind";
 
-const SearchNoText = () => {
+type Props = {
+  className?: string;
+};
+
+const SearchNoText = ({ className = "" }: Props) => {
   const searchPhrase = useSearchStore((state) => state.searchPhrase);
   const searchPhraseDraft = useSearchStore((state) => state.searchPhraseDraft);
   const searchPhraseToUse = searchPhraseDraft || searchPhrase;
@@ -25,7 +30,7 @@ const SearchNoText = () => {
   }
 
   return (
-    <section className="flex flex-row justify-end gap-2">
+    <section className={cn("flex flex-row justify-end gap-2", className)}>
       <ButtonText
         href={getDefaultSearchUrl("search-image", searchPhraseToUse)}
         rel="noreferrer noopener"

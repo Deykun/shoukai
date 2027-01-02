@@ -3,7 +3,11 @@ import { getReferenceWithoutBrackets } from "@/features/formula-builder/utils/re
 import { useRunnerContextStore } from "../../useRunnerContextStore";
 import { isKeyOf } from "@/utils/object";
 
-export const resolveReferences = (template: string): string => {
+export const resolveReferences = (
+  template: string,
+  // Preview passes its own, so a draft never touches the real run
+  global = useRunnerContextStore.getState().global,
+): string => {
   const references = getReferencesInString(template);
   if (references.length === 0) {
     return template;
@@ -11,14 +15,12 @@ export const resolveReferences = (template: string): string => {
 
   let response = template;
 
-  const store = useRunnerContextStore.getState();
-
   references.forEach((reference) => {
     const referenceWithoutBrackets = getReferenceWithoutBrackets(reference);
     const [variablePath, ...modifiers] = referenceWithoutBrackets.split("|");
 
-    if (isKeyOf(store.global, variablePath)) {
-      const value = store.global[variablePath];
+    if (isKeyOf(global, variablePath)) {
+      const value = global[variablePath];
 
       if (typeof value === "string" || typeof value === "number") {
         let valueToUse = String(value);
@@ -33,7 +35,7 @@ export const resolveReferences = (template: string): string => {
           valueToUse = firstNumber.replace(",", ".");
         }
 
-        response = response.replaceAll(reference, valueToUse);
+        response = response.replaceAll(reference, () => valueToUse);
       } else {
         response = response.replaceAll(reference, "");
       }
