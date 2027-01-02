@@ -47,7 +47,6 @@ const SearchPage = () => {
         >
           <Logo />
           <SearchBar />
-
           <ActiveShortcutHint />
           <main className="mt-10">
             <div

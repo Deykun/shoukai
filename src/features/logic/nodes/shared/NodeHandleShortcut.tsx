@@ -105,7 +105,6 @@ export const NodeHandleShortcut = ({
               value={shortcut.triggers.join(" ")}
               onChange={(next) => {
                 onChange({
-                  // Lower cased, matching ignores the case of the phrase
                   triggers: getUnique(
                     next
                       .toLowerCase()
