@@ -43,6 +43,34 @@ describe("getShortcutStatus", () => {
     expect(getShortcutStatus("gexample", shortcut).isActive).toBe(false);
   });
 
+  it("ignores case of the typed trigger and keeps case of the phrase", () => {
+    expect(getShortcutStatus("G Example", shortcut)).toMatchObject({
+      isActive: true,
+      phraseToUse: "Example",
+    });
+    expect(getShortcutStatus("Example G", shortcut)).toMatchObject({
+      isActive: true,
+      phraseToUse: "Example",
+    });
+    expect(getShortcutStatus("G", shortcut)).toMatchObject({
+      isActive: true,
+      phraseToUse: "",
+    });
+  });
+
+  it("matches triggers saved in upper case", () => {
+    const upper: ShoukaiShortcut = { ...shortcut, triggers: ["Google"] };
+
+    expect(getShortcutStatus("google Example", upper)).toMatchObject({
+      isActive: true,
+      phraseToUse: "Example",
+    });
+    expect(getShortcutStatus("GOOGLE", upper)).toMatchObject({
+      isActive: true,
+      phraseToUse: "",
+    });
+  });
+
   describe("detectionStrategy", () => {
     const withStrategy = (
       detectionStrategy: ShoukaiShortcut["detectionStrategy"],
@@ -130,6 +158,10 @@ describe("getShortcutStatus", () => {
         isActive: true,
         phraseToUse: "example",
       });
+      expect(getShortcutStatus("An G Example", all)).toMatchObject({
+        isActive: true,
+        phraseToUse: "An Example",
+      });
       expect(getShortcutStatus("angexample", all).isActive).toBe(false);
       expect(getShortcutStatus("gexample", all).isActive).toBe(false);
     });
@@ -169,6 +201,15 @@ describe("getShortcutStatus", () => {
       expect(getShortcutStatus("something site:", all)).toMatchObject({
         isActive: true,
         phraseToUse: "something",
+      });
+      expect(getShortcutStatus("SITE:Example.com Phrase", all)).toMatchObject({
+        isActive: true,
+        phraseToUse: "Example.com Phrase",
+      });
+      // Lower cased "İ" is longer, the cut still has to be in the right place
+      expect(getShortcutStatus("İi Site:Example.com", all)).toMatchObject({
+        isActive: true,
+        phraseToUse: "İi Example.com",
       });
       expect(getShortcutStatus("something example.com", all).isActive).toBe(
         false,
