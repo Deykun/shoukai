@@ -24,6 +24,7 @@
   "search.source": "Source",
   "search.openWith": "Open with:",
   "search.willOpenWithPhrase": "Will open with phrase:",
+  "search.willOpen": "The shortcut page will open.",
   "search.settings": "Settings",
   "searchToOpen.search-text": "Web",
   "searchToOpen.search-image": "Images",

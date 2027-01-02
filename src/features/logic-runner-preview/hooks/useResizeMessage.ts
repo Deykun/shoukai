@@ -19,9 +19,12 @@ export default function useResizeMessage<T extends HTMLElement>() {
 
     element.style.transition = "none";
     element.style.width = "max-content";
+    // Content can use it as its width, it must not affect the measurement
+    element.style.removeProperty("--message-width");
     // Ceil, a missing fraction of a pixel would cut off the text
     const widthTo = Math.ceil(element.getBoundingClientRect().width);
 
+    element.style.setProperty("--message-width", `${widthTo}px`);
     element.style.width = `${widthFrom}px`;
     // Reflow, otherwise the browser would not see the starting width
     element.getBoundingClientRect();

@@ -41,13 +41,15 @@ const SearchPage = () => {
             "max-w-screen-md mx-auto p-4 duration-300 ease-in-out",
             {
               "mt-[200px]": searchPhrase.length === 0,
-              "mt-[50px]": searchPhrase.length > 1,
+              "mt-[50px]": searchPhrase.length > 0,
             },
           )}
         >
           <Logo />
-          <SearchBar />
-          <ActiveShortcutHint />
+          <div className="relative">
+            <SearchBar />
+            <ActiveShortcutHint />
+          </div>
           <main className="mt-10">
             <div
               className={cn(
