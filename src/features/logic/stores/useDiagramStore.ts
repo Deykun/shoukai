@@ -10,6 +10,7 @@ import {
 } from "@xyflow/react";
 import { ShoukaiNode } from "../nodes/type/types";
 import { persist, devtools } from "zustand/middleware";
+import { getDefaultStartNode } from "./utils/getDefaultStartNode";
 
 export type DiagramStore = {
   nodes: ShoukaiNode[];
@@ -23,7 +24,7 @@ export type DiagramStore = {
 };
 
 const emptyStore: DiagramStore = {
-  nodes: [],
+  nodes: [getDefaultStartNode()],
   edges: [],
   cache: {
     nodesIndexById: {},
