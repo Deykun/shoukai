@@ -11,6 +11,7 @@ import {
 import { ShoukaiNode } from "../nodes/type/types";
 import { persist, devtools } from "zustand/middleware";
 import { getDefaultStartNode } from "./utils/getDefaultStartNode";
+import { migrateDiagramStore } from "./utils/migrateDiagramStore";
 
 export type DiagramStore = {
   nodes: ShoukaiNode[];
@@ -40,7 +41,7 @@ export const useDiagramStore = create<DiagramStore>()(
       }),
       { name: "DiagramStore" },
     ),
-    { name: "DiagramStore" },
+    { name: "DiagramStore", version: 1, migrate: migrateDiagramStore },
   ),
 );
 

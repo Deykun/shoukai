@@ -25,25 +25,19 @@ const getPhraseWithoutTrigger = (
     .filter(Boolean)
     .sort((a, b) => b.length - a.length);
 
-  if (place === "middle" && shouldRequireSpace) {
-    const triggerIndex = words.findIndex(
-      (word, index) =>
-        index > 0 && index < words.length - 1 && triggers.includes(word),
-    );
+  if (place === "all" && shouldRequireSpace) {
+    const triggerIndex = words.findIndex((word) => triggers.includes(word));
 
     return triggerIndex === -1
       ? undefined
       : words.filter((_, index) => index !== triggerIndex).join(" ");
   }
 
-  if (place === "middle") {
-    // Glued trigger still needs text on both sides, otherwise it is start/end
+  if (place === "all") {
+    // Glued trigger matches anywhere: start, end or inside the phrase
     const match = triggers
-      .map((trigger) => ({ trigger, index: phrase.indexOf(trigger, 1) }))
-      .find(
-        ({ trigger, index }) =>
-          index !== -1 && index + trigger.length < phrase.length,
-      );
+      .map((trigger) => ({ trigger, index: phrase.indexOf(trigger) }))
+      .find(({ index }) => index !== -1);
 
     if (!match) {
       return undefined;
@@ -52,7 +46,7 @@ const getPhraseWithoutTrigger = (
     const before = phrase.slice(0, match.index);
     const after = phrase.slice(match.index + match.trigger.length);
 
-    return `${before}${after}`.replace(/\s+/g, " ");
+    return `${before}${after}`.replace(/\s+/g, " ").trim();
   }
 
   const space = shouldRequireSpace ? " " : "";

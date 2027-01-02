@@ -17,7 +17,7 @@ const PLACES = [
   "start",
   "end",
   "both",
-  "middle",
+  "all",
 ] as const satisfies readonly ShoukaiShortcut["detectionStrategy"]["place"][];
 
 const ICON_BY_PLACE: Record<
@@ -27,7 +27,7 @@ const ICON_BY_PLACE: Record<
   start: IconInputStart,
   end: IconInputEnd,
   both: IconInputBoth,
-  middle: IconInputMiddle,
+  all: IconInputMiddle,
 };
 
 const rowClassName = cn("flex flex-wrap gap-2", "items-center");
