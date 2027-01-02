@@ -21,9 +21,15 @@ const ActiveShortcutHint = ({ className }: Props) => {
     <div
       ref={ref}
       className={cn(
-        "fixed top-5 left-1/2 -translate-x-1/2",
+        "left-1/2 -translate-x-1/2 z-10",
+        // Not fixed on small screens, the mobile keyboard pushes the top of the viewport off the screen
+        // Above the search bar, vertically centered over the logo
+        "absolute bottom-full mb-10 sm:mb-12",
+        "md:fixed md:top-5 md:bottom-auto md:mb-0",
+        // Height with the phrase line, otherwise the name jumps up when the phrase appears
+        "min-h-14",
         // w-max, otherwise left-1/2 caps the width at half of the viewport
-        "w-max max-w-[min(700px,calc(100vw-2rem))]",
+        "w-max max-w-[min(400px,calc(100vw-2rem))]",
         // No padding here, it would not let the width start from zero
         "bg-white rounded-2xl overflow-hidden",
         // The width itself is set by useResizeMessage

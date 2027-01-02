@@ -55,13 +55,17 @@ const ActiveShortcutHintContent = ({ activeShortcut }: Props) => {
           {shortcut.name}
         </strong>
       </p>
-      {phrase && (
-        // Cut off, as the message is narrower than the text while its width transitions
-        <p className="overflow-hidden whitespace-nowrap" title={phrase}>
-          <span className="opacity-50">{t("search.willOpenWithPhrase")}</span>{" "}
-          <span className="font-[500]">{phrase}</span>
-        </p>
-      )}
+      {/* Cut off, as the message is narrower than the text while its width transitions */}
+      <p className="overflow-hidden whitespace-nowrap" title={phrase}>
+        {phrase ? (
+          <>
+            <span className="opacity-50">{t("search.willOpenWithPhrase")}</span>{" "}
+            <span className="font-[500]">{phrase}</span>
+          </>
+        ) : (
+          <span className="opacity-50">{t("search.willOpen")}</span>
+        )}
+      </p>
     </div>
   );
 };
