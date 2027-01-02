@@ -55,6 +55,15 @@ describe("migrateDiagramStore", () => {
     ]);
   });
 
+  it("v0: adds start node to an empty diagram", () => {
+    const empty = { nodes: [], edges: [], cache: { nodesIndexById: {} } };
+
+    expect(migrateDiagramStore(empty, 0).nodes).toMatchObject([
+      { type: "start", data: defaultData },
+    ]);
+    expect(migrateDiagramStore(empty, 1).nodes).toEqual([]);
+  });
+
   it("current version: returns state untouched", () => {
     const persisted = getPersisted("all");
 
