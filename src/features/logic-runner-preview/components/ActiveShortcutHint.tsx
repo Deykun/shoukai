@@ -26,8 +26,6 @@ const ActiveShortcutHint = ({ className }: Props) => {
         // Above the search bar, vertically centered over the logo
         "absolute bottom-full mb-10 sm:mb-12",
         "md:fixed md:top-5 md:bottom-auto md:mb-0",
-        // Height with the phrase line, otherwise the name jumps up when the phrase appears
-        "min-h-14",
         // w-max, otherwise left-1/2 caps the width at half of the viewport
         "w-max max-w-[min(400px,calc(100vw-2rem))]",
         // No padding here, it would not let the width start from zero
