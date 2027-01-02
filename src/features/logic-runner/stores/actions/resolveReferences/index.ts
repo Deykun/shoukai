@@ -35,7 +35,7 @@ export const resolveReferences = (
           valueToUse = firstNumber.replace(",", ".");
         }
 
-        response = response.replaceAll(reference, valueToUse);
+        response = response.replaceAll(reference, () => valueToUse);
       } else {
         response = response.replaceAll(reference, "");
       }

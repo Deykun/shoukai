@@ -57,7 +57,7 @@ const SearchPage = () => {
               )}
             >
               <SearchResultsSummary />
-              <SearchNoText className="ml-auto" />
+              <SearchNoText className="sm:ml-auto" />
             </div>
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-5">
               <div

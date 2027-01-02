@@ -75,7 +75,7 @@ export const getSearchUrlFromSearchEngine = ({
 
   const getPhrase = (passedPhrase = "") => {
     if (phrase?.includes("{{phrase}}")) {
-      return phrase.replaceAll("{{phrase}}", passedPhrase);
+      return phrase.replaceAll("{{phrase}}", () => passedPhrase);
     }
 
     return passedPhrase || phrase || "";
